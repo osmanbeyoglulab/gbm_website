@@ -53,10 +53,19 @@ option2 = b.selectbox(
     key=f"gene_{option}",  # key changes with sample → resets gene selection
 )
 
+# # Display image(s)
+# if option not in samples_ren + samples_son:
+#     show_image(a, f"{IMG_REPO}/{option2}/{option}.png", caption="Spatial expression", check=True)
+#     show_image(b, f"{IMG_REPO_2}/{option2}/{option}.png", caption="Expression by metaprogram", check=True)
+# else:
+#     repo = IMG_REPO_ren if option in samples_ren else IMG_REPO_son
+#     _, c, _ = st.columns([1, 2, 1])
+#     show_image(c, f"{repo}/{option2}/{option}.png", check=True)
 # Display image(s)
 if option not in samples_ren + samples_son:
-    show_image(a, f"{IMG_REPO}/{option2}/{option}.png", caption="Spatial expression", check=True)
-    show_image(b, f"{IMG_REPO_2}/{option2}/{option}.png", caption="Expression by metaprogram", check=True)
+    c1, c2 = st.columns(2, vertical_alignment="center")
+    show_image(c1, f"{IMG_REPO}/{option2}/{option}.png", caption="Spatial expression", check=True)
+    show_image(c2, f"{IMG_REPO_2}/{option2}/{option}.png", caption="Expression by metaprogram", check=True)
 else:
     repo = IMG_REPO_ren if option in samples_ren else IMG_REPO_son
     _, c, _ = st.columns([1, 2, 1])
