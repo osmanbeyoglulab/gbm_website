@@ -1,7 +1,7 @@
 import streamlit as st
 from persist import persist
 import pandas as pd
-from views.utils import url_is_alive
+from views.utils import url_is_alive, NA_IMAGE
 
 
 st.markdown("<h2 style='text-align: center; color: black;'>Transcription Factor (TF) Activity Maps</h1>", unsafe_allow_html=True)  
@@ -68,24 +68,43 @@ option2 = b.selectbox(
     tf_options,
     key=f"tf_{option}"
 )
-if option not in samples_ren + samples_son:    
-  # a.subheader('Spatial Plot')            
-  a.image(f'{IMG_REPO}/spatial_tf_activity/{option2}/{option}.png')
-  # b.subheader('Violin Plot')
-  b.image(f'{IMG_REPO}/violin_tf_activity/{option2}/{option}.png')
+# if option not in samples_ren + samples_son:    
+#   # a.subheader('Spatial Plot')            
+#   a.image(f'{IMG_REPO}/spatial_tf_activity/{option2}/{option}.png')
+#   # b.subheader('Violin Plot')
+#   b.image(f'{IMG_REPO}/violin_tf_activity/{option2}/{option}.png')
   
   
-  IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
-  st.markdown("<h3 style='text-align: center; color: black;'>TF Activity across Metaprograms</h3>", unsafe_allow_html=True)
-  st.image(f'{IMG_REPO2}/across_metaprogram_top_transcriptions_per_sample/{option}.png')
+#   IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+#   st.markdown("<h3 style='text-align: center; color: black;'>TF Activity across Metaprograms</h3>", unsafe_allow_html=True)
+#   st.image(f'{IMG_REPO2}/across_metaprogram_top_transcriptions_per_sample/{option}.png')
   
+# else:
+#   if option in samples_ren:
+#     image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+#   else:
+#     image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+#   _,c,_ = st.columns([1, 2, 1])
+#   if url_is_alive(image_spatial):
+#       c.image(image_spatial)
+#   else:
+#       c.image(image_na)
+if option not in samples_ren + samples_son:
+    c1, c2 = st.columns(2, vertical_alignment="center")
+    c1.image(f'{IMG_REPO}/spatial_tf_activity/{option2}/{option}.png')
+    c2.image(f'{IMG_REPO}/violin_tf_activity/{option2}/{option}.png')
+
+    IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+    st.markdown("<h3 style='text-align: center; color: black;'>TF Activity across Metaprograms</h3>", unsafe_allow_html=True)
+    st.image(f'{IMG_REPO2}/across_metaprogram_top_transcriptions_per_sample/{option}.png')
+
 else:
-  if option in samples_ren:
-    image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
-  else:
-    image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
-  _,c,_ = st.columns([1, 2, 1])
-  if url_is_alive(image_spatial):
-      c.image(image_spatial)
-  else:
-      c.image(image_na)
+    if option in samples_ren:
+        image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+    else:
+        image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+    _, c, _ = st.columns([1, 2, 1])
+    if url_is_alive(image_spatial):
+        c.image(image_spatial)
+    else:
+        c.image(NA_IMAGE)
