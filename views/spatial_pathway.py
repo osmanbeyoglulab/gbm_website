@@ -52,29 +52,48 @@ option2 = b.selectbox(
 
 image_na = "./logo/no_available_icon.png"
 
+# if option not in samples_ren + samples_son:
+#   image_spatial = f"{IMG_REPO_ravi}/{option2}/{option}.png"
+#   a.image(image_spatial)
+#   image_spatial = f"{IMG_REPO_ravi_violin}/{option2}/{option}.png"
+#   b.image(image_spatial)
+  
+#   # # a.subheader('Spatial Plot')
+#   # a.image(f'{IMG_REPO}/spatial_pw_activity/HALLMARK_{option2}/{option}.png')
+#   # # b.subheader('Violin Plot')
+#   # b.image(f'{IMG_REPO}/violin_pw_activity/HALLMARK_{option2}/{option}.png')
+  
+  
+#   IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+#   st.markdown("<h3 style='text-align: center; color: black;'>Pathway Activity across Metaprograms</h1>", unsafe_allow_html=True)
+#   st.image(f'{IMG_REPO2}/across_metaprogram_top_pathways_per_sample/{option}.png')
+
+# else:
+#   if option in samples_ren:
+#     image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+#   else:
+#     image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+#   _,c,_ = st.columns([1, 2, 1])
+#   if url_is_alive(image_spatial):
+#       c.image(image_spatial)
+#   else:
+#       c.image(image_na)
 if option not in samples_ren + samples_son:
-  image_spatial = f"{IMG_REPO_ravi}/{option2}/{option}.png"
-  a.image(image_spatial)
-  image_spatial = f"{IMG_REPO_ravi_violin}/{option2}/{option}.png"
-  b.image(image_spatial)
-  
-  # # a.subheader('Spatial Plot')
-  # a.image(f'{IMG_REPO}/spatial_pw_activity/HALLMARK_{option2}/{option}.png')
-  # # b.subheader('Violin Plot')
-  # b.image(f'{IMG_REPO}/violin_pw_activity/HALLMARK_{option2}/{option}.png')
-  
-  
-  IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
-  st.markdown("<h3 style='text-align: center; color: black;'>Pathway Activity across Metaprograms</h1>", unsafe_allow_html=True)
-  st.image(f'{IMG_REPO2}/across_metaprogram_top_pathways_per_sample/{option}.png')
+    c1, c2 = st.columns(2, vertical_alignment="center")
+    c1.image(f"{IMG_REPO_ravi}/{option2}/{option}.png")
+    c2.image(f"{IMG_REPO_ravi_violin}/{option2}/{option}.png")
+
+    IMG_REPO2 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+    st.markdown("<h3 style='text-align: center; color: black;'>Pathway Activity across Metaprograms</h3>", unsafe_allow_html=True)
+    st.image(f'{IMG_REPO2}/across_metaprogram_top_pathways_per_sample/{option}.png')
 
 else:
-  if option in samples_ren:
-    image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
-  else:
-    image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
-  _,c,_ = st.columns([1, 2, 1])
-  if url_is_alive(image_spatial):
-      c.image(image_spatial)
-  else:
-      c.image(image_na)
+    if option in samples_ren:
+        image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+    else:
+        image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+    _, c, _ = st.columns([1, 2, 1])
+    if url_is_alive(image_spatial):
+        c.image(image_spatial)
+    else:
+        c.image(image_na)
