@@ -88,34 +88,55 @@ option2 = b.selectbox(
 
 image_na = "./logo/no_available_icon.png"
 
-if option not in samples_ren + samples_son:
+# if option not in samples_ren + samples_son:
 
-  image_spatial = f"{IMG_REPO}/{option2}/{option}.png"
-  if url_is_alive(image_spatial):
-      a.image(image_spatial)
-  else:
-      a.image(image_na)
+#   image_spatial = f"{IMG_REPO}/{option2}/{option}.png"
+#   if url_is_alive(image_spatial):
+#       a.image(image_spatial)
+#   else:
+#       a.image(image_na)
 
-  image_spatial = f"{IMG_REPO2}/{option2}/{option}.png"
-  if url_is_alive(image_spatial):
-      b.image(image_spatial)
-  else:
-      b.image(image_na)
-  # a.image(f'{IMG_REPO}/{option}/{option2}.png')
-  # b.image(f'{IMG_REPO2}/{option}/{option2}.png')
+#   image_spatial = f"{IMG_REPO2}/{option2}/{option}.png"
+#   if url_is_alive(image_spatial):
+#       b.image(image_spatial)
+#   else:
+#       b.image(image_na)
+#   # a.image(f'{IMG_REPO}/{option}/{option2}.png')
+#   # b.image(f'{IMG_REPO2}/{option}/{option2}.png')
   
-  IMG_REPO3 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
-  # st.write(f'{IMG_REPO3}/across_metaprogram_top_drugs_per_sample/{option2}.png')
-  st.markdown("<h3 style='text-align: center; color: black;'>Drug2Cell Scores across Metaprogram</h1>", unsafe_allow_html=True)
-  st.image(f'{IMG_REPO3}/across_metaprogram_top_drugs_per_sample/{option}.png')
+#   IMG_REPO3 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+#   # st.write(f'{IMG_REPO3}/across_metaprogram_top_drugs_per_sample/{option2}.png')
+#   st.markdown("<h3 style='text-align: center; color: black;'>Drug2Cell Scores across Metaprogram</h1>", unsafe_allow_html=True)
+#   st.image(f'{IMG_REPO3}/across_metaprogram_top_drugs_per_sample/{option}.png')
+
+# else:
+#   if option in samples_ren:
+#     image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+#   else:
+#     image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+#   _,c,_ = st.columns([1, 2, 1])
+#   if url_is_alive(image_spatial):
+#       c.image(image_spatial)
+#   else:
+#       c.image(image_na)
+
+if option not in samples_ren + samples_son:
+    c1, c2 = st.columns(2, vertical_alignment="center")
+
+    image_spatial = f"{IMG_REPO}/{option2}/{option}.png"
+    c1.image(image_spatial if url_is_alive(image_spatial) else image_na)
+
+    image_violin = f"{IMG_REPO2}/{option2}/{option}.png"
+    c2.image(image_violin if url_is_alive(image_violin) else image_na)
+
+    IMG_REPO3 = 'https://raw.githubusercontent.com/osmanbeyoglulab/gbm_data_v2/main'
+    st.markdown("<h3 style='text-align: center; color: black;'>Drug2Cell Scores across Metaprograms</h3>", unsafe_allow_html=True)
+    st.image(f'{IMG_REPO3}/across_metaprogram_top_drugs_per_sample/{option}.png')
 
 else:
-  if option in samples_ren:
-    image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
-  else:
-    image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
-  _,c,_ = st.columns([1, 2, 1])
-  if url_is_alive(image_spatial):
-      c.image(image_spatial)
-  else:
-      c.image(image_na)
+    if option in samples_ren:
+        image_spatial = f"{IMG_REPO_ren}/{option2}/{option}.png"
+    else:
+        image_spatial = f"{IMG_REPO_son}/{option2}/{option}.png"
+    _, c, _ = st.columns([1, 2, 1])
+    c.image(image_spatial if url_is_alive(image_spatial) else image_na)
